@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://darkc0de-chat.hf.space; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Private Chat</title>
+<meta name="theme-color" content="#0f1115">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Private Chat">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Chat: hidden and emptied whenever the app is locked -->
+<main id="app" hidden>
+  <header>
+    <h1>Private Chat</h1>
+    <button id="btn-new" type="button" aria-label="New chat">New</button>
+    <button id="btn-settings" type="button" aria-label="Settings">Settings</button>
+  </header>
+  <div id="log" aria-live="polite"></div>
+  <form id="composer" autocomplete="off">
+    <div class="chips">
+      <label class="chip"><input type="checkbox" id="opt-web"><span>Web search</span></label>
+      <label class="chip"><input type="checkbox" id="opt-think"><span>Thinking</span></label>
+    </div>
+    <div class="row">
+      <textarea id="q" rows="1" placeholder="Message" autocomplete="off" autocapitalize="sentences" enterkeyhint="send"></textarea>
+      <button id="btn-send" type="submit">Send</button>
+    </div>
+  </form>
+</main>
+
+<!-- Settings sheet -->
+<section id="settings" class="sheet" hidden>
+  <div class="sheet-in">
+    <div class="sheet-head"><h2>Settings</h2><button id="set-close" type="button">Done</button></div>
+
+    <div class="grp">
+      <label class="chip wide"><input type="checkbox" id="set-web"><span>Web search</span></label>
+      <label class="chip wide"><input type="checkbox" id="set-think"><span>Thinking (slower, deeper)</span></label>
+    </div>
+
+    <div class="grp">
+      <button id="set-new" type="button" class="wide">Start a new chat</button>
+      <button id="set-lock" type="button" class="wide">Lock now</button>
+    </div>
+
+    <div class="grp">
+      <h3>Face ID</h3>
+      <p id="face-state" class="mut"></p>
+      <button id="set-face-on" type="button" class="wide" hidden>Enable Face ID</button>
+      <button id="set-face-off" type="button" class="wide" hidden>Disable Face ID</button>
+      <p id="face-msg" class="msg"></p>
+    </div>
+
+    <div class="grp">
+      <h3>Passcode</h3>
+      <button id="set-cp-open" type="button" class="wide">Change passcode</button>
+      <form id="cp-form" autocomplete="off" hidden>
+        <input type="password" id="cp-old" placeholder="Current passcode" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <input type="password" id="cp-new" placeholder="New passcode (min 6 characters)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <input type="password" id="cp-new2" placeholder="Confirm new passcode" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button type="submit" class="primary wide">Save new passcode</button>
+      </form>
+      <p id="cp-msg" class="msg"></p>
+    </div>
+
+    <div class="grp">
+      <h3>Danger zone</h3>
+      <button id="set-wipe" type="button" class="wide danger">Wipe all data</button>
+      <p class="mut small">Deletes the passcode, Face ID link and all chat history from this device.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Lock / setup screen -->
+<section id="lock" class="lock">
+  <div class="lock-in">
+    <div class="logo" aria-hidden="true"></div>
+    <h1>Private Chat</h1>
+
+    <div id="v-busy" hidden><p class="mut" id="busy-text">Working…</p></div>
+
+    <form id="v-setup" autocomplete="off" hidden>
+      <p class="mut">Create a passcode. It encrypts your chats on this device. If you forget it, the data can't be recovered.</p>
+      <input type="password" id="s-p1" placeholder="Passcode (min 6 characters)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <input type="password" id="s-p2" placeholder="Confirm passcode" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button type="submit" class="primary wide">Create passcode</button>
+      <p class="msg" id="s-msg"></p>
+    </form>
+
+    <form id="v-unlock" autocomplete="off" hidden>
+      <button id="u-face" type="button" class="primary wide" hidden>Unlock with Face ID</button>
+      <input type="password" id="u-p" placeholder="Passcode" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button type="submit" class="wide" id="u-go">Unlock</button>
+      <p class="msg" id="u-msg"></p>
+    </form>
+
+    <div id="v-faceoffer" hidden>
+      <p>Use Face ID to unlock instead of typing your passcode?</p>
+      <button id="fo-yes" type="button" class="primary wide">Enable Face ID</button>
+      <button id="fo-no" type="button" class="wide">Not now</button>
+      <p class="msg" id="fo-msg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- Privacy cover while the app is in the background / app switcher -->
+<div id="cover" hidden><div class="logo" aria-hidden="true"></div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
